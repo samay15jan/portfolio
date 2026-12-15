@@ -1,8 +1,9 @@
-version: "3.9"
-
 services:
   portfolio:
     image: ghcr.io/samay15jan/portfolio:latest
+    build:
+      context: .
+      dockerfile: dockerfile
     container_name: portfolio
     restart: unless-stopped
     ports:

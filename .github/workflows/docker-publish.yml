@@ -3,7 +3,7 @@ name: Build & Push Docker Image
 on:
   push:
     branches:
-      - portfolio-3
+      - portfolio-4
 
 env:
   REGISTRY: ghcr.io
@@ -36,6 +36,7 @@ jobs:
         uses: docker/build-push-action@v5
         with:
           context: .
+          file: ./dockerfile
           push: true
           tags: |
             ghcr.io/${{ github.repository }}:latest
